@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: lightblue;">
+    <h1>Profile page</h1> 
+<h1>welcome {{ name }}</h1> 
+{% if messages %} 
+    {% for message in messages %} 
+        {{ message }} 
+    {% endfor %} 
+{% endif %} 
+ 
+<form action="" method="post"> 
+    {% csrf_token %} 
+    {% if form.non_field_errors %} 
+     {% for error in form.non_field_errors %} 
+        <p class="error">{{ error }}</p> 
+     {% endfor %} 
+     {% endif %} 
+ 
+    {% for fm in form %} 
+        {{ fm.label_tag }}{{ fm }}{{ fm.errors|striptags }} <br><br> 
+    {% endfor %} 
+    <input type="submit" value="save"> 
+</form> 
+ 
+<a href="{% url 'logout' %}">Logout</a> 
+<a href="{% url 'changepassword' %}">changepassword</a> 
+
+</body> 
+</html> 
+

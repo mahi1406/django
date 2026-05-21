@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: lightyellow;">
+    <table border="3" align="center">
+        <tr>
+            <th>Id</th>
+            <th>Nmae</th>
+            <th>Address</th>
+            <th>Age</th>
+        </tr>
+        <tr>
+            {% for m in manager %}
+            <td>{{ m.id}}</td>
+            <td>{{ m.name}}</td>
+            <td>{{ m.address}}</td>
+            <td>{{ m.age}}</td>
+            </tr>
+            {% endfor %}
+    </table>
+    
+</body>
+</html>

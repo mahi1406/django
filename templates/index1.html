@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+        <h2>Empolyee id:{{ eid }} </h2>
+        <h2>Empolyee name:{{ ename }} </h2>
+        <h2>Empolyee designation:{{ designation }} </h2>
+        <h2>Empolyee address:{{ address }} </h2>
+        <h2>Empolyee salary:{{ salary }} </h2>
+        <h2>Empolyee age:{{ age }} </h2>
+
+        <table border="2">
+        <thead>
+            <th>Eid</th>
+            <th>Ename</th>
+            <th>designation</th>
+            <th>address</th>
+            <th>Salary</th>
+            <th>Age</th>
+        </thead>
+        <tr>
+            <td>{{ eid }}</td>
+            <td>{{ ename|capfirst }}</td>
+            <td>{{ designation|upper }}</td>
+            <td>{{address|upper}}</td>
+            <td>{{salary}}</td>
+            <td>{{age}}</td>
+
+        </tr>
+    </table>
+{% endblock %}
+</body>
+</html>

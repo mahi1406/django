@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: lightcoral;">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for fm in form %}
+        {{fm.label_tag}}{{ fm }}{{ fm.errors|striptags}}<br><br>
+        {% endfor %}
+        <input type="submit" value="LOGIN">
+        <a href="{% url 'login' %}">click here for signup</a>
+    </form>    
+    
+    {% if messages %}
+    {% for message in messages %}
+    <h2 style="color:red;">{{ message }}</h2>
+    {% endfor %}
+    {% endif %}
+</body>
+</html>
